@@ -7,11 +7,15 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="TRRS dissenya i munta motos de trial a Santpedor: ONE RR, ONE GOLD, ONE R, XTRACK, ONE RR 80 i ON-E Kids.">
 <meta name="theme-color" content="#ffffff">
+<link rel="alternate" hreflang="ca" href="index.html">
+<link rel="alternate" hreflang="es" href="es/index.html">
+<link rel="alternate" hreflang="en" href="en/index.html">
 <link rel="icon" href="img/trs/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
 <link rel="preload" as="image" href="media6/hero.jpg" media="(min-width: 761px)">
 <link rel="preload" as="image" href="media6/hero-m.jpg" media="(max-width: 760px)">
 </head>
@@ -28,6 +32,10 @@
       <a href="#fabrica">Fàbrica</a>
     </nav>
     <div class="hdr-r">
+      <div class="lang">
+        <button type="button" class="lang-btn" aria-expanded="false" aria-controls="langList" aria-label="Idioma: Català"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="8" cy="8" r="6.3"/><path d="M1.7 8h12.6M8 1.7c1.8 1.7 2.7 3.8 2.7 6.3S9.8 12.6 8 14.3C6.2 12.6 5.3 10.5 5.3 8S6.2 3.4 8 1.7z"/></svg><span>CA</span><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5"/></svg></button>
+        <ul class="lang-list" id="langList"><li><a href="index.html" hreflang="ca" lang="ca" aria-current="true">Català</a></li><li><a href="es/index.html" hreflang="es" lang="es">Español</a></li><li><a href="en/index.html" hreflang="en" lang="en">English</a></li></ul>
+      </div>
       <a class="txt" href="https://trsmotorcycles.com/Distribuidores">Concessionaris</a>
       <a class="btn btn-red btn-s" href="https://trsmotorcycles.com/Distribuidores">Demana una prova</a>
       <button class="burger" type="button" id="burger" aria-label="Menú" aria-expanded="false" aria-controls="menu"><span></span></button>
@@ -65,10 +73,11 @@
   <a class="m-link" href="recanvis.html#roba">Power Wear</a>
   <a class="m-link" href="#fabrica">Fàbrica</a>
   <div class="btns"><a class="btn btn-red" href="https://trsmotorcycles.com/Distribuidores">Demana una prova</a><a class="btn btn-line" href="https://trsmotorcycles.com/Distribuidores">Concessionaris</a></div>
+  <nav class="m-langs" aria-label="Idioma"><a href="index.html" hreflang="ca" lang="ca" aria-current="true">Català</a><a href="es/index.html" hreflang="es" lang="es">Español</a><a href="en/index.html" hreflang="en" lang="en">English</a></nav>
 </div>
 <main>
   <section class="hero">
-    <video class="fill" muted loop playsinline autoplay preload="auto" poster="media6/hero.jpg" aria-label="Pilot amb la ONE RR 2027 saltant entre roques a la vora del mar"><source src="media6/hero-m.mp4" type="video/mp4" media="(max-width: 760px)"><source src="media6/hero.mp4" type="video/mp4"></video>
+    <video class="fill" muted loop playsinline autoplay preload="auto" poster="media6/hero.jpg" aria-label="Pilot amb la ONE RR saltant entre roques a la vora del mar"><source src="media6/hero-m.mp4" type="video/mp4" media="(max-width: 760px)"><source src="media6/hero.mp4" type="video/mp4"></video>
     <div class="hero-c">
       <div class="wrap">
         <div>
@@ -84,7 +93,7 @@
   <section class="sec" id="gamma">
     <div class="wrap">
       <div class="head">
-        <div><h2 class="t-2">La gamma</h2><p class="lede">Set models, de la ON-E Kids de 16 polzades a la ONE GOLD d’edició limitada. Cadascun amb la seva fitxa tècnica completa.</p></div>
+        <div><h2 class="t-2">La gamma</h2><p class="lede">Set models, de la ON-E Kids de 16 polzades a la ONE GOLD d’edició limitada.</p></div>
         <div class="arrows" data-rail="gammaRail"><button type="button" data-dir="-1" aria-label="Anterior"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 8H3M7 4 3 8l4 4"/></svg></button><button type="button" data-dir="1" aria-label="Següent"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button></div>
       </div>
       <div class="filters" role="group" aria-label="Filtra per categoria">
@@ -123,19 +132,18 @@
     </div>
   </section>
 
-  <section class="sec tight">
-    <div class="wrap split">
-      <div class="split-m"><video class="fill" muted loop playsinline preload="none" data-lazy poster="media6/rr.jpg" aria-label="La ONE RR 2027 en una zona de trial"><source src="media6/rr-m.mp4" type="video/mp4" media="(max-width: 760px)"><source src="media6/rr.mp4" type="video/mp4"></video></div>
-      <div class="split-c">
-        <h2 class="t-2">Motor provat, imatge nova.</h2>
-        <p class="lede">La ONE RR manté el motor que va estrenar la temporada passada, amb una entrega de potència progressiva, i estrena una imatge completament nova. Amb injecció o carburació.</p>
-        <dl class="spec-list">
-          <div><dt>Pes en sec</dt><dd>67 kg</dd></div>
-          <div><dt>Cilindrades</dt><dd>250 · 280 · 300 cc</dd></div>
-          <div><dt>Forquilla</dt><dd>Tech Ø39 mm, 175 mm</dd></div>
-        </dl>
-        <div class="btns"><a class="btn btn-dark" href="motos/one-rr.html">Descobreix la ONE RR</a><a class="btn btn-line" href="motos/one-rr.html#fitxa">Fitxa tècnica</a></div>
+  <section class="sec paper spot">
+    <div class="wrap">
+      <div class="spot-head">
+        <h2 class="t-2">Cada peça, pensada per a la zona</h2>
+        <p class="lede">La ONE RR 2027 per dins: els components que la fan lleugera, precisa i fiable.</p>
       </div>
+      <figure class="spot-fig">
+        <img src="img/w/c8d4a7_rr2027.jpg" srcset="img/s/c8d4a7_rr2027.jpg 900w, img/w/c8d4a7_rr2027.jpg 1400w, img/hq/c8d4a7_rr2027.jpg 1695w" sizes="(max-width: 760px) 100vw, 1100px" width="1695" height="1077" alt="TRRS ONE RR 2027, vista lateral" loading="lazy" decoding="async">
+        <span class="dot" style="--x:71%;--y:31%" data-n="0" aria-hidden="true">1</span><span class="dot" style="--x:55%;--y:34%" data-n="1" aria-hidden="true">2</span><span class="dot" style="--x:47%;--y:60%" data-n="2" aria-hidden="true">3</span><span class="dot" style="--x:80%;--y:70%" data-n="3" aria-hidden="true">4</span>
+      </figure>
+      <ol class="spot-legend"><li data-n="0"><span class="n" aria-hidden="true">1</span><b>Forquilla Tech Ø39 mm</b><p>175 mm de recorregut, regulable en compressió, extensió i precàrrega.</p></li><li data-n="1"><span class="n" aria-hidden="true">2</span><b>Xassís d’alumini forjat</b><p>Doble bressol i basculant d’alumini. 67 kg en sec.</p></li><li data-n="2"><span class="n" aria-hidden="true">3</span><b>Motor de 2 temps</b><p>Fins a 294,1 cc, amb embragatge hidràulic de diafragma.</p></li><li data-n="3"><span class="n" aria-hidden="true">4</span><b>Frens Galfer i Braktec</b><p>Disc de 185 mm i pinça de quatre pistons.</p></li></ol>
+      <div class="btns spot-btns"><a class="btn btn-dark" href="motos/one-rr.html">Descobreix la ONE RR</a><a class="btn btn-line" href="motos/one-rr.html#fitxa">Fitxa tècnica</a></div>
     </div>
   </section>
 
@@ -150,8 +158,9 @@
 
   <section class="sec" id="competicio">
     <div class="wrap">
-      <div class="head">
-        <div><h2 class="t-2">Provada a les zones del Mundial</h2><p class="lede">Desenvolupem cada TRRS amb els pilots de l’equip al Campionat del Món de Trial. El que s’hi aprèn arriba a la moto del concessionari.</p></div>
+      <div class="head head-2">
+        <h2 class="t-2">Provada a les zones del Mundial</h2>
+        <p class="lede">Desenvolupem cada TRRS amb els pilots de l’equip al Campionat del Món de Trial. El que s’hi aprèn arriba a la moto del concessionari.</p>
       </div>
       <div class="mosaic">
         <figure class="a"><img src="img/w/dfbbe5_TrialGP_Spain_1786.jpg" srcset="img/w/dfbbe5_TrialGP_Spain_1786.jpg 1400w, img/trs/dfbbe5_TrialGP_Spain_1786.jpg 2000w" sizes="(max-width: 760px) 100vw, 58vw" width="2000" height="1333" alt="Pilot TRRS en una zona del TrialGP d’Espanya" loading="lazy" decoding="async"><figcaption>TrialGP d’Espanya</figcaption></figure>
@@ -162,37 +171,37 @@
     </div>
   </section>
 
-  <section class="sec paper">
-    <div class="wrap split rev">
-      <div class="split-m"><video class="fill" muted loop playsinline preload="none" data-lazy poster="media6/kids.jpg" aria-label="Pilots joves amb la ON-E Kids"><source src="media6/kids-m.mp4" type="video/mp4" media="(max-width: 760px)"><source src="media6/kids.mp4" type="video/mp4"></video></div>
-      <div class="split-c">
-        <h2 class="t-2">Joves pilots</h2>
-        <p class="lede">Dues ON-E Kids elèctriques i la ONE RR 80. Una moto per a cada etapa, amb la potència ajustable a mesura que el pilot creix.</p>
-        <nav class="row-links" aria-label="Models per a joves pilots"><a href="motos/kids16.html"><b>ON-E KIDS 16&quot;</b><span>750 W · 36 V</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a><a href="motos/kids20.html"><b>ON-E KIDS 20&quot;</b><span>1.350 W · 48 V</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a><a href="motos/rr80.html"><b>ONE RR 80</b><span>80 cc</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></nav>
-      </div>
+  <section class="half paper">
+    <div class="half-m"><video class="fill" muted loop playsinline preload="none" data-lazy poster="media6/kids.jpg" aria-label="Pilots joves amb la ON-E Kids"><source src="media6/kids-m.mp4" type="video/mp4" media="(max-width: 760px)"><source src="media6/kids.mp4" type="video/mp4"></video></div>
+    <div class="half-c">
+      <h2 class="t-2">Joves pilots</h2>
+      <p class="lede">Dues ON-E Kids elèctriques i la ONE RR 80. Una moto per a cada etapa, amb la potència ajustable a mesura que el pilot creix.</p>
+      <nav class="row-links" aria-label="Models per a joves pilots"><a href="motos/kids16.html"><b>ON-E KIDS 16&quot;</b><span>750 W · 36 V</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a><a href="motos/kids20.html"><b>ON-E KIDS 20&quot;</b><span>1.350 W · 48 V</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a><a href="motos/rr80.html"><b>ONE RR 80</b><span>80 cc</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></nav>
     </div>
   </section>
 
   <section class="sec" id="servei">
     <div class="wrap">
-      <div class="head"><div><h2 class="t-2">Servei i accessoris</h2></div></div>
+      <div class="head"><div><h2 class="t-2">Servei i accessoris</h2></div><a class="link" href="recanvis.html"><span>Tot sobre recanvis</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div>
       <div class="tiles">
-        <a class="tile" href="recanvis.html#despieces"><span class="im"><img src="img/w/fabrica3.jpg" srcset="img/w/fabrica3.jpg 1400w, img/trs/fabrica3.jpg 2000w" sizes="(max-width: 760px) 100vw, 33vw" width="2000" height="1334" alt="Magatzem de recanvis a la fàbrica TRRS" loading="lazy" decoding="async"></span><h3 class="t-4">Recanvis originals</h3><p>Els despieces oficials de cada model, amb la referència de totes les peces.</p><span class="link"><span>Busca una peça</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a>
-        <a class="tile" href="recanvis.html#racing"><span class="im"><img src="media6/gold-detall.jpg" width="1920" height="1080" alt="Detall de la ONE GOLD" loading="lazy" decoding="async" style="object-position:60% 50%"></span><h3 class="t-4">Racing Parts</h3><p>Culatins, amortidors Reiger, estreps i les altres peces que fan servir els equips.</p><span class="link"><span>Veure el catàleg</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a>
-        <a class="tile" href="recanvis.html#roba"><span class="im"><img src="img/w/FOTOS-SAM-PRO.jpg" srcset="img/w/FOTOS-SAM-PRO.jpg 1400w, img/shop/FOTOS-SAM-PRO.jpg 2500w" sizes="(max-width: 760px) 100vw, 33vw" width="2500" height="2500" alt="Samarreta Trial Pro de TRRS" loading="lazy" decoding="async" class="contain"></span><h3 class="t-4">Power Wear</h3><p>Equipació oficial: samarreta, pantaló, casc i guants.</p><span class="link"><span>Veure l’equipació</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a>
+        <a class="tile" href="recanvis.html#despieces"><span class="im"><img src="img/w/fabrica3.jpg" srcset="img/w/fabrica3.jpg 1400w, img/trs/fabrica3.jpg 2000w" sizes="(max-width: 760px) 100vw, 33vw" width="2000" height="1334" alt="Magatzem de recanvis a la fàbrica TRRS" loading="lazy" decoding="async"></span><h3 class="t-4">Recanvis originals</h3><p>Els despieces oficials de cada model, amb la referència de totes les peces.</p></a>
+        <a class="tile" href="recanvis.html#racing"><span class="im"><img src="media6/gold-detall.jpg" width="1920" height="1080" alt="Detall de la ONE GOLD" loading="lazy" decoding="async" style="object-position:60% 50%"></span><h3 class="t-4">Racing Parts</h3><p>Culatins, amortidors Reiger, estreps i les altres peces que fan servir els equips.</p></a>
+        <a class="tile" href="recanvis.html#roba"><span class="im"><img src="img/w/FOTOS-SAM-PRO.jpg" srcset="img/w/FOTOS-SAM-PRO.jpg 1400w, img/shop/FOTOS-SAM-PRO.jpg 2500w" sizes="(max-width: 760px) 100vw, 33vw" width="2500" height="2500" alt="Samarreta Trial Pro de TRRS" loading="lazy" decoding="async" class="contain"></span><h3 class="t-4">Power Wear</h3><p>Equipació oficial: samarreta, pantaló, casc i guants.</p></a>
       </div>
     </div>
   </section>
 
-  <section class="factory" id="fabrica">
-    <img src="img/w/fabrica8.jpg" srcset="img/w/fabrica8.jpg 1400w, img/trs/fabrica8.jpg 2000w" sizes="100vw" width="2000" height="1334" alt="Muntatge de motos TRRS a la fàbrica de Santpedor" loading="lazy" decoding="async" class="fill">
+  <section class="sec factory2" id="fabrica">
     <div class="wrap">
-      <div>
-        <h2 class="t-2">Fet a Santpedor</h2>
-        <p>Dissenyem i muntem cada TRRS a la nostra fàbrica de Santpedor, al Bages, una terra on el trial forma part de la cultura.</p>
-        <div class="btns"><button class="btn btn-light" type="button" id="docOpen">Mira el documental</button></div>
+      <div class="f2-top">
+        <h2 class="t-1">Fet a Santpedor</h2>
+        <div>
+          <p class="lede">Dissenyem, provem i muntem cada TRRS a la nostra fàbrica de Santpedor, al Bages, una terra on el trial forma part de la cultura.</p>
+          <div class="facts"><div><b>2013</b><span>Any de fundació</span></div><div><b>7</b><span>Models a la gamma</span></div></div>
+          <button class="btn btn-light" type="button" id="docOpen">Mira el documental</button>
+        </div>
       </div>
-      <div class="facts"><div><b>2013</b><span>Any de fundació</span></div><div><b>7</b><span>Models a la gamma</span></div></div>
+      <div class="f2-row"><figure><img src="img/w/fabrica11.jpg" srcset="img/w/fabrica11.jpg 1400w, img/trs/fabrica11.jpg 2000w" sizes="(max-width: 760px) 100vw, 33vw" width="2000" height="1334" alt="Enginyer de TRRS dissenyant una peça amb CAD" loading="lazy" decoding="async"><figcaption>Enginyeria</figcaption></figure><figure><img src="img/w/fabrica10.jpg" srcset="img/w/fabrica10.jpg 1400w, img/trs/fabrica10.jpg 2000w" sizes="(max-width: 760px) 100vw, 33vw" width="2000" height="1334" alt="Línia de muntatge de la fàbrica TRRS" loading="lazy" decoding="async"><figcaption>Línia de muntatge</figcaption></figure><figure><img src="img/w/fabrica4.jpg" srcset="img/w/fabrica4.jpg 1400w, img/trs/fabrica4.jpg 2000w" sizes="(max-width: 760px) 100vw, 33vw" width="2000" height="1334" alt="Mecànic de TRRS ajustant una moto acabada" loading="lazy" decoding="async"><figcaption>Ajust final</figcaption></figure></div>
     </div>
   </section>
 
@@ -217,7 +226,7 @@
       <div><h4>Servei</h4><ul><li><a href="recanvis.html#despieces">Despieces i manuals</a></li><li><a href="recanvis.html#racing">Racing Parts</a></li><li><a href="recanvis.html#roba">Power Wear</a></li><li><a href="https://trsmotorcycles.com/Distribuidores">Concessionaris</a></li></ul></div>
       <div><h4>TRRS</h4><ul><li><a href="#competicio">Competició</a></li><li><a href="#fabrica">Fàbrica</a></li><li><a href="https://www.instagram.com/trs.motorcycles/">Instagram</a></li><li><a href="https://www.youtube.com/channel/UCopgPoANJ1p2-mpAXZBkscg">YouTube</a></li></ul></div>
     </div>
-    <div class="ftr-bot"><span>© 2027 TRRS Motorcycles. Fet a Santpedor.</span><nav><a href="https://trsmotorcycles.com/">Avís legal</a><a href="https://trsmotorcycles.com/">Privacitat</a><a href="https://trsmotorcycles.com/">Galetes</a></nav></div>
+    <div class="ftr-bot"><span>© 2027 TRRS Motorcycles. Fet a Santpedor.</span><nav aria-label="Idioma" class="ftr-langs"><a href="index.html" hreflang="ca" lang="ca" aria-current="true">Català</a><a href="es/index.html" hreflang="es" lang="es">Español</a><a href="en/index.html" hreflang="en" lang="en">English</a></nav><nav><a href="https://trsmotorcycles.com/">Avís legal</a><a href="https://trsmotorcycles.com/">Privacitat</a><a href="https://trsmotorcycles.com/">Galetes</a></nav></div>
   </div>
 </footer>
 <div class="modal" id="docModal" role="dialog" aria-modal="true" aria-label="Documental de TRRS">

@@ -1,7 +1,8 @@
-// TRRS Motorcycles · v6. Tot el contingut ja és a l'HTML; aquest fitxer només hi afegeix interacció.
+// TRRS Motorcycles · v7. Tot el contingut ja és a l'HTML; aquest fitxer només hi afegeix interacció.
 (() => {
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const L = { ca: ['Reprodueix el vídeo', 'Atura el vídeo', 'peça', 'peces', 'Documental de TRRS'], es: ['Reproduce el vídeo', 'Pausa el vídeo', 'pieza', 'piezas', 'Documental de TRRS'], en: ['Play the video', 'Pause the video', 'part', 'parts', 'TRRS documentary'] }[document.documentElement.lang] || [];
 
   // Capçalera: transparent sobre la imatge inicial, blanca en baixar.
   const hdr = $('#hdr');
@@ -27,9 +28,17 @@
       let t;
       megaBtn.addEventListener('mouseenter', () => { clearTimeout(t); if (!hdr.classList.contains('open')) openedAt = Date.now(); setMega(true); });
       hdr.addEventListener('mouseleave', () => { t = setTimeout(() => setMega(false), 120); });
-      $$('.nav > a, .hdr-r').forEach((el) => el.addEventListener('mouseenter', () => setMega(false)));
+      $$('.nav > a, .hdr-r > a, .lang').forEach((el) => el.addEventListener('mouseenter', () => setMega(false)));
       $('#mega').addEventListener('mouseenter', () => clearTimeout(t));
     }
+  }
+
+  // Selector d'idioma.
+  const lang = $('.lang');
+  const setLang = (open) => { if (!lang) return; lang.classList.toggle('on', open); $('.lang-btn', lang).setAttribute('aria-expanded', open); };
+  if (lang) {
+    $('.lang-btn', lang).addEventListener('click', (e) => { e.stopPropagation(); setLang(!lang.classList.contains('on')); });
+    document.addEventListener('click', (e) => { if (!lang.contains(e.target)) setLang(false); });
   }
 
   // Menú mòbil.
@@ -43,6 +52,7 @@
   addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
     if (megaBtn) setMega(false);
+    setLang(false);
     if (burger) setMenu(false);
     closeLb();
     closeDoc();
@@ -61,7 +71,7 @@
   const pause = $('#heroPause');
   if (heroV && still) { heroV.removeAttribute('autoplay'); heroV.pause(); }
   if (heroV && pause) {
-    const sync = () => { pause.classList.toggle('paused', heroV.paused); pause.setAttribute('aria-label', heroV.paused ? 'Reprodueix el vídeo' : 'Atura el vídeo'); };
+    const sync = () => { pause.classList.toggle('paused', heroV.paused); pause.setAttribute('aria-label', heroV.paused ? L[0] : L[1]); };
     pause.addEventListener('click', () => { heroV.paused ? heroV.play() : heroV.pause(); });
     heroV.addEventListener('play', sync);
     heroV.addEventListener('pause', sync);
@@ -128,6 +138,37 @@
     spy();
   }
 
+  // Pestanyes: explorador de detalls i apartats de la fitxa.
+  $$('[role=tablist]').forEach((list) => {
+    const tabs = $$('[role=tab]', list);
+    const select = (tab, focus) => {
+      tabs.forEach((t) => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', on);
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).classList.toggle('on', on);
+      });
+      if (focus) tab.focus();
+    };
+    tabs.forEach((t, i) => {
+      t.tabIndex = t.getAttribute('aria-selected') === 'true' ? 0 : -1;
+      t.addEventListener('click', () => select(t));
+      t.addEventListener('keydown', (e) => {
+        const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+        if (!d) return;
+        e.preventDefault();
+        select(tabs[(i + d + tabs.length) % tabs.length], true);
+      });
+    });
+  });
+
+  // Punts de la ONE RR: en passar per la llegenda es marca el punt corresponent.
+  $$('.spot-legend li').forEach((li) => {
+    const dot = $(`.spot-fig .dot[data-n="${li.dataset.n}"]`);
+    li.addEventListener('mouseenter', () => dot.classList.add('on'));
+    li.addEventListener('mouseleave', () => dot.classList.remove('on'));
+  });
+
   // Cercador de Racing Parts.
   const q = $('#partsQ');
   if (q) {
@@ -138,7 +179,7 @@
       const t = norm(q.value);
       let n = 0;
       parts.forEach((p) => { const ok = (fam === 'tot' || p.dataset.fam === fam) && (!t || p.dataset.q.includes(t)); p.hidden = !ok; if (ok) n++; });
-      $('#partsCount').textContent = n === 1 ? '1 peça' : `${n} peces`;
+      $('#partsCount').textContent = `${n} ${n === 1 ? L[2] : L[3]}`;
       $('#partsNone').style.display = n ? 'none' : 'block';
     };
     $$('#racing [data-fam]').forEach((b, _, all) => {
@@ -153,7 +194,7 @@
   function closeDoc() { if (modal && modal.classList.contains('on')) { modal.classList.remove('on'); $('.frame', modal).innerHTML = ''; document.body.classList.remove('lock'); } }
   if (modal) {
     $('#docOpen').addEventListener('click', () => {
-      $('.frame', modal).innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/JSzSmcjaBf4?autoplay=1&rel=0" title="Documental de TRRS" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+      $('.frame', modal).innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/JSzSmcjaBf4?autoplay=1&rel=0" title="${L[4]}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
       modal.classList.add('on');
       document.body.classList.add('lock');
     });
