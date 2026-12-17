@@ -6,7 +6,7 @@
 
   // Capçalera: transparent sobre la imatge inicial, blanca en baixar.
   const hdr = $('#hdr');
-  const firstBlock = $('.hero, .p-hero');
+  const firstBlock = $('.hero, .p-hero, .nf');
   const setHdr = () => {
     if (!hdr || !firstBlock) return;
     hdr.classList.toggle('over', scrollY < firstBlock.offsetHeight - hdr.offsetHeight);
@@ -67,14 +67,67 @@
   }), { threshold: 0.25 });
   $$('video[data-lazy]').forEach((v) => vio.observe(v));
 
-  const heroV = $('.hero video');
+  // Vídeo inicial per capítols: cada model es mostra uns segons i passa al següent.
+  const slides = $$('.hero-s');
+  const chaps = $$('.chapters [role=tab]');
   const pause = $('#heroPause');
-  if (heroV && still) { heroV.removeAttribute('autoplay'); heroV.pause(); }
-  if (heroV && pause) {
-    const sync = () => { pause.classList.toggle('paused', heroV.paused); pause.setAttribute('aria-label', heroV.paused ? L[0] : L[1]); };
-    pause.addEventListener('click', () => { heroV.paused ? heroV.play() : heroV.pause(); });
-    heroV.addEventListener('play', sync);
-    heroV.addEventListener('pause', sync);
+  if (slides.length) {
+    const DUR = 9000;
+    let cur = 0, t0 = 0, left = DUR, timer = 0, playing = !still, seen = true, ticking = false;
+    const video = (i) => $('video', slides[i]);
+    const bar = (i) => $('.bar i', chaps[i]);
+    const setBar = (i, p, ms) => { const b = bar(i); b.style.transition = ms ? `transform ${ms}ms linear` : 'none'; b.style.transform = `scaleX(${p})`; };
+    const sync = () => { pause.classList.toggle('paused', !playing); pause.setAttribute('aria-label', playing ? L[1] : L[0]); };
+    const run = () => {
+      clearTimeout(timer);
+      ticking = true;
+      t0 = Date.now();
+      const b = bar(cur);
+      void b.offsetWidth; // aplica l'estat actual abans d'animar
+      setBar(cur, 1, left);
+      timer = setTimeout(() => go(cur + 1), left);
+    };
+    const hold = () => {
+      video(cur).pause();
+      clearTimeout(timer);
+      ticking = false;
+      left = Math.max(0, left - (Date.now() - t0));
+      setBar(cur, 1 - left / DUR);
+    };
+    function go(i) {
+      i = (i + slides.length) % slides.length;
+      video(cur).pause();
+      clearTimeout(timer);
+      ticking = false;
+      slides.forEach((s, k) => {
+        const on = k === i;
+        s.classList.toggle('on', on);
+        s.setAttribute('aria-hidden', !on);
+        $$('a', s).forEach((a) => (on ? a.removeAttribute('tabindex') : a.setAttribute('tabindex', '-1')));
+        chaps[k].setAttribute('aria-selected', on);
+        setBar(k, k < i ? 1 : 0);
+      });
+      cur = i;
+      left = DUR;
+      const v = video(i);
+      if (v.preload === 'none') { v.preload = 'auto'; v.load(); }
+      else v.currentTime = 0;
+      if (playing && seen) { v.play().catch(() => {}); run(); }
+    }
+    chaps.forEach((c, i) => c.addEventListener('click', () => go(i)));
+    pause.addEventListener('click', () => {
+      playing = !playing;
+      if (playing) { video(cur).play().catch(() => {}); run(); } else hold();
+      sync();
+    });
+    // Fora de la pantalla, el vídeo i el comptador s'aturen.
+    new IntersectionObserver(([e]) => {
+      seen = e.isIntersecting;
+      if (!playing) return;
+      if (seen) { video(cur).play().catch(() => {}); if (!ticking) run(); } else hold();
+    }, { threshold: 0.2 }).observe($('.hero'));
+    if (still) { video(0).removeAttribute('autoplay'); video(0).pause(); }
+    else run();
     sync();
   }
 
@@ -139,7 +192,7 @@
   }
 
   // Pestanyes: explorador de detalls i apartats de la fitxa.
-  $$('[role=tablist]').forEach((list) => {
+  $$('[role=tablist]:not(.chapters)').forEach((list) => {
     const tabs = $$('[role=tab]', list);
     const select = (tab, focus) => {
       tabs.forEach((t) => {
@@ -201,4 +254,202 @@
     $('[data-close]', modal).addEventListener('click', closeDoc);
     modal.addEventListener('click', (e) => { if (e.target === modal) closeDoc(); });
   }
+  const DEMO = !!window.TRRS_DEMO;
+  const tx = (() => { const el = $('#provaTx'); return el ? JSON.parse(el.textContent) : null; })();
+  const fill = (s, v) => s.replace(/\{(\w+)\}/g, (m, k) => (k in v ? v[k] : m));
+
+  // Troba la teva TRRS.
+  const qs = $('#triaQs');
+  if (qs) {
+    const path = ['q1'];
+    const back = $('#triaBack'), restart = $('#triaRestart'), prog = $('#triaProg');
+    const show = () => {
+      const last = path[path.length - 1];
+      const done = last.startsWith('=');
+      $$('.q', qs).forEach((q) => q.classList.toggle('on', q.id === last));
+      $$('.res').forEach((r) => r.classList.toggle('on', done && r.id === 'r-' + last.slice(1)));
+      qs.hidden = done;
+      back.hidden = path.length < 2;
+      restart.hidden = !done;
+      prog.style.transform = `scaleX(${done ? 1 : (path.length - 1) / 3})`;
+      const target = done ? $('.res.on h2') : $(`#${last} legend`);
+      if (target && path.length > 1) { target.setAttribute('tabindex', '-1'); target.focus({ preventScroll: true }); $('#tria').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    };
+    $$('.opt', qs).forEach((b) => b.addEventListener('click', () => { path.push(b.dataset.go); show(); }));
+    back.addEventListener('click', () => { path.pop(); show(); });
+    restart.addEventListener('click', () => { path.length = 1; show(); });
+    show();
+  }
+
+  // Comparador.
+  const cmpT = $('#cmpT');
+  if (cmpT) {
+    const data = JSON.parse($('#cmpData').textContent);
+    const sels = $$('select[data-col]', cmpT);
+    const rows = $$('tbody tr[data-r]', cmpT);
+    const diff = $('#onlyDiff');
+    const fromUrl = (new URLSearchParams(location.search).get('m') || '').split(',').filter((id) => data[id]);
+    fromUrl.slice(0, 3).forEach((id, i) => { sels[i].value = id; });
+    const render = () => {
+      const ids = sels.map((s) => s.value);
+      sels.forEach((s, c) => {
+        const d = data[s.value], th = s.closest('th');
+        const im = $('.cmp-im', th);
+        im.href = d.u;
+        $('img', im).removeAttribute('srcset');
+        $('img', im).src = d.i;
+        $('b', th).textContent = d.n;
+        $('small', th).textContent = `${d.a} · ${d.c}`;
+        $('.cmp-btns .btn', th).href = d.p;
+        $('.cmp-btns .link', th).href = d.u;
+      });
+      rows.forEach((tr) => {
+        const vals = ids.map((id) => data[id].v[tr.dataset.r]);
+        $$('td', tr).forEach((td, c) => { td.textContent = vals[c]; });
+        const empty = vals.every((v) => v === '—');
+        const same = vals.every((v) => v === vals[0]);
+        tr.hidden = empty || (diff.checked && same);
+      });
+      $$('tbody', cmpT).forEach((tb) => { tb.hidden = !$$('tr[data-r]', tb).some((tr) => !tr.hidden); });
+      const u = new URL(location.href);
+      u.searchParams.set('m', ids.join(','));
+      history.replaceState(null, '', u);
+    };
+    sels.forEach((s) => s.addEventListener('change', render));
+    diff.addEventListener('change', render);
+    render();
+  }
+
+  // Demana una prova.
+  const form = $('#provaForm');
+  if (form && tx) {
+    const steps = $$('.step', form);
+    const prev = $('#provaPrev'), next = $('#provaNext'), send = $('#provaSend'), err = $('#provaErr'), prog = $('#provaProg');
+    let st = 0;
+    const want = new URLSearchParams(location.search).get('m');
+    const pick = want && $(`input[name=moto][value="${want}"]`, form);
+    if (pick) pick.checked = true;
+    const bike = () => $('input[name=moto]:checked', form);
+    const setBike = () => {
+      const b = bike(), fig = $('#provaBike');
+      $('img', fig).removeAttribute('srcset');
+      $('img', fig).src = b.dataset.img;
+      $('img', fig).alt = b.dataset.nom;
+      $('b', fig).textContent = b.dataset.nom;
+      $('span', fig).textContent = b.dataset.any;
+    };
+    const show = () => {
+      steps.forEach((s, i) => s.classList.toggle('on', i === st));
+      prev.hidden = st === 0;
+      next.hidden = st === steps.length - 1;
+      send.hidden = st !== steps.length - 1;
+      prog.style.transform = `scaleX(${(st + 1) / steps.length})`;
+      err.textContent = '';
+    };
+    // Comprova els camps del pas actual i marca els que falten.
+    const valid = () => {
+      let ok = true;
+      $$('input, select, textarea', steps[st]).forEach((f) => {
+        let bad = !f.checkValidity();
+        if (f.type === 'radio') bad = f.required && !$(`input[name="${f.name}"]:checked`, form);
+        const box = f.closest('.fld, .chips, .check, .pick');
+        if (box) box.classList.toggle('bad', bad);
+        if (bad) ok = false;
+      });
+      if (!ok) err.textContent = tx.need;
+      return ok;
+    };
+    $$('input[name=moto]', form).forEach((r) => r.addEventListener('change', setBike));
+    next.addEventListener('click', () => { if (!valid()) return; st++; show(); $('legend', steps[st]).focus?.(); form.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    prev.addEventListener('click', () => { st--; show(); });
+    form.addEventListener('input', (e) => { const box = e.target.closest('.bad'); if (box) box.classList.remove('bad'); });
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!valid()) return;
+      const fd = new FormData(form);
+      const moto = bike().dataset.nom;
+      const nom = String(fd.get('nom')).trim().split(/\s+/)[0];
+      if (!DEMO) {
+        const body = Object.entries(tx.labels).map(([k, l]) => `${l}: ${k === 'moto' ? moto : fd.get(k) || '—'}`).join('\n');
+        location.href = `mailto:${form.dataset.to}?subject=${encodeURIComponent(fill(tx.subject, { moto }))}&body=${encodeURIComponent(body)}`;
+      }
+      steps.forEach((s) => s.classList.remove('on'));
+      $('.step-nav', form).hidden = true;
+      prog.style.transform = 'scaleX(1)';
+      const done = $('#provaDone');
+      $('h2', done).textContent = fill(tx.thanks, { nom });
+      $('.lede', done).textContent = fill(DEMO ? tx.demo : tx.sent, { moto });
+      $('#provaBikeLink').href = tx.models[bike().value];
+      done.hidden = false;
+      done.focus();
+    });
+    setBike();
+    show();
+  }
+
+  // Butlletí.
+  const news = $('#newsForm');
+  if (news) {
+    news.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const f = $('input', news), out = $('.news-ok', news);
+      const t = JSON.parse(news.dataset.tx || '{}');
+      if (!f.checkValidity() || !f.value) { out.textContent = t.bad; f.focus(); return; }
+      if (!DEMO) location.href = `mailto:${news.dataset.to}?subject=${encodeURIComponent('Newsletter')}&body=${encodeURIComponent(f.value)}`;
+      out.textContent = DEMO ? t.demo : t.ok;
+      f.value = '';
+    });
+  }
+
+  // Cercador.
+  const sd = $('#searchDlg');
+  if (sd) {
+    const q = $('#searchQ'), box = $('#searchRes');
+    let idx = null, sel = -1, last = null;
+    const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    const href = (u) => (/^https?:/.test(u) ? u : sd.dataset.base + u);
+    const draw = () => {
+      if (!idx) return;
+      const v = norm(q.value.trim());
+      const words = v.split(/\s+/).filter(Boolean);
+      const hit = (it) => { const h = norm(`${it.t} ${it.s} ${it.x || ''}`); return words.every((w) => h.includes(w)); };
+      const list = words.length ? idx.items.filter(hit) : idx.items.filter((it) => it.k !== 'r');
+      const groups = ['m', 'p', 'r'].map((k) => [k, list.filter((it) => it.k === k).slice(0, k === 'r' ? 8 : 7)]).filter(([, l]) => l.length);
+      box.innerHTML = groups.length ? groups.map(([k, l]) => `<p class="sd-g">${idx.g[k]}</p>${l.map((it) => `<a class="sd-i" role="option" href="${href(it.u)}">${it.i ? `<img src="${sd.dataset.index.replace(/cerca-\w+\.json$/, '') + it.i}" alt="" loading="lazy">` : ''}<span><b></b><small></small></span></a>`).join('')}`).join('') : `<p class="sd-none"></p>`;
+      if (!groups.length) $('.sd-none', box).textContent = fill(idx.none, { q: q.value.trim() });
+      // Els textos s'hi posen com a text, no com a HTML.
+      const flat = groups.flatMap(([, l]) => l);
+      $$('.sd-i', box).forEach((a, i) => { $('b', a).textContent = flat[i].t; $('small', a).textContent = flat[i].s; a.addEventListener('mouseenter', () => mark(i)); });
+      sel = -1;
+    };
+    const mark = (i) => { const all = $$('.sd-i', box); sel = Math.max(-1, Math.min(i, all.length - 1)); all.forEach((a, k) => a.classList.toggle('on', k === sel)); if (all[sel]) all[sel].scrollIntoView({ block: 'nearest' }); };
+    const open = () => {
+      last = document.activeElement;
+      sd.classList.add('on');
+      document.body.classList.add('lock');
+      q.focus();
+      if (!idx) fetch(sd.dataset.index).then((r) => r.json()).then((d) => { idx = d; draw(); }).catch(() => {});
+      else draw();
+    };
+    const close = () => { if (!sd.classList.contains('on')) return; sd.classList.remove('on'); document.body.classList.remove('lock'); if (last) last.focus(); };
+    $('#searchBtn')?.addEventListener('click', open);
+    $('[data-close]', sd).addEventListener('click', close);
+    sd.addEventListener('click', (e) => { if (e.target === sd) close(); });
+    q.addEventListener('input', draw);
+    q.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') { e.preventDefault(); mark(sel + 1); }
+      if (e.key === 'ArrowUp') { e.preventDefault(); mark(sel - 1); }
+      if (e.key === 'Enter') { const a = $$('.sd-i', box)[sel < 0 ? 0 : sel]; if (a) { e.preventDefault(); location.href = a.href; } }
+    });
+    addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') close();
+      const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+      if (((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') || (e.key === '/' && !typing)) { e.preventDefault(); open(); }
+    });
+  }
+
+  // Recanvis: una cerca que arriba des del cercador general.
+  const pq = $('#partsQ');
+  const want = new URLSearchParams(location.search).get('q');
+  if (pq && want) { pq.value = want; pq.dispatchEvent(new Event('input')); }
 })();
