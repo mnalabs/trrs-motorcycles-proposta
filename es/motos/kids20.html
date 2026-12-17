@@ -21,14 +21,14 @@
 <link rel="icon" href="../../img/trs/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&display=swap">
 <link rel="stylesheet" href="../../style.css">
 <script>document.documentElement.classList.add('js')</script>
 <script>window.TRRS_DEMO = true</script>
 </head>
 <body data-page="moto">
 <div class="demo-bar">Propuesta de diseño para TRRS Motorcycles · No es la web oficial</div>
-<header class="hdr" id="hdr">
+<header class="hdr over" id="hdr">
   <div class="wrap hdr-in">
     <a class="logo" href="../index.html" aria-label="TRRS Motorcycles, inicio"><img class="l-d" src="../../img/logo-dark.png" alt="TRRS Motorcycles" width="153" height="40"><img class="l-w" src="../../img/logo-white.png" alt="" width="153" height="40"></a>
     <nav class="nav" aria-label="Principal">
@@ -86,19 +86,17 @@
   <nav class="m-langs" aria-label="Idioma"><a href="../../motos/kids20.html" hreflang="ca" lang="ca">Català</a><a href="../../es/motos/kids20.html" hreflang="es" lang="es" aria-current="true">Español</a><a href="../../en/motos/kids20.html" hreflang="en" lang="en">English</a></nav>
 </div>
 <main>
-  <section class="m-hero" id="resum">
-    <div class="wrap">
-      <p class="crumbs"><a href="../index.html#gamma">Motos</a> / Jóvenes pilotos</p>
-      <div class="m-top">
+  <section class="m-cine">
+    <video class="fill" muted loop playsinline autoplay preload="auto" poster="../../media6/kids.jpg" aria-label="La ON-E KIDS 20&quot; en marcha"><source src="../../media6/kids-m.mp4" type="video/mp4" media="(max-width: 760px)"><source src="../../media6/kids.mp4" type="video/mp4"></video>
+    <div class="m-cine-c">
+      <div class="wrap">
         <div>
-          <h1 class="t-1">ON-E KIDS 20&quot;</h1>
+          <p class="crumbs"><a href="../index.html#gamma">Motos</a> / Jóvenes pilotos</p>
+          <h1 style="--n:13">ON-E KIDS 20&quot;</h1>
           <p class="m-meta">2025 · 1.350 W · 48 V · Hasta 3 h de autonomía</p>
-          <p class="lede">Eléctrica, con potencia regulable para crecer con el piloto.</p>
-          <div class="btns"><a class="btn btn-red" href="../prova.html?m=kids20">Pide una prueba</a><a class="btn btn-line" href="#fitxa">Ficha técnica</a></div>
         </div>
-        <div class="m-img"><img src="../../img/w/98484b_20_25.jpg" srcset="../../img/s/98484b_20_25.jpg 900w, ../../img/w/98484b_20_25.jpg 1400w, ../../img/hq/98484b_20_25.jpg 1776w" sizes="(max-width: 760px) 100vw, 58vw" width="1776" height="1077" alt="TRRS ON-E KIDS 20&quot; 2025" fetchpriority="high" decoding="async"></div>
+        <div class="btns"><a class="btn btn-light" href="../prova.html?m=kids20">Pide una prueba</a><a class="btn btn-line on-dark" href="#fitxa">Ficha técnica</a></div>
       </div>
-      <div class="figs"><div><b>27<small>kg</small></b><span>Peso</span></div><div><b>1.350<small>W</small></b><span>Motor eléctrico</span></div><div><b>3<small>h</small></b><span>Autonomía</span></div><div><b>560<small>mm</small></b><span>Altura del asiento</span></div></div>
     </div>
   </section>
 
@@ -106,10 +104,17 @@
     <div class="wrap">
       <b>ON-E KIDS 20&quot;</b>
       <nav aria-label="Secciones del modelo"><a href="#resum" class="on">Resumen</a><a href="#detalls">Detalles</a><a href="#galeria">Galería</a><a href="#fitxa">Ficha técnica</a><a href="#comparativa">Comparativa</a></nav>
+      <a class="btn btn-red btn-s" href="../prova.html?m=kids20" tabindex="-1">Pide una prueba</a>
     </div>
   </div>
 
-  <div class="m-media"><video class="fill" muted loop playsinline preload="none" data-lazy poster="../../media6/kids.jpg" aria-label="La ON-E KIDS 20&quot; en marcha"><source src="../../media6/kids-m.mp4" type="video/mp4" media="(max-width: 760px)"><source src="../../media6/kids.mp4" type="video/mp4"></video></div>
+  <section class="sec paper m-studio" id="resum">
+    <div class="wrap">
+      <p class="t-3 m-lema">Eléctrica, con potencia regulable para crecer con el piloto.</p>
+      <div class="m-img"><img src="../../img/w/98484b_20_25.jpg" srcset="../../img/s/98484b_20_25.jpg 900w, ../../img/w/98484b_20_25.jpg 1400w, ../../img/hq/98484b_20_25.jpg 1776w" sizes="(max-width: 760px) 100vw, 980px" width="1776" height="1077" alt="TRRS ON-E KIDS 20&quot; 2025" loading="lazy" decoding="async"></div>
+      <div class="figs"><div><b>27<small>kg</small></b><span>Peso</span></div><div><b>1.350<small>W</small></b><span>Motor eléctrico</span></div><div><b>3<small>h</small></b><span>Autonomía</span></div><div><b>560<small>mm</small></b><span>Altura del asiento</span></div></div>
+    </div>
+  </section>
 
   <section class="sec">
     <div class="wrap m-intro">

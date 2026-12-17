@@ -21,14 +21,14 @@
 <link rel="icon" href="../../img/trs/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&display=swap">
 <link rel="stylesheet" href="../../style.css">
 <script>document.documentElement.classList.add('js')</script>
 <script>window.TRRS_DEMO = true</script>
 </head>
 <body data-page="moto">
 <div class="demo-bar">Propuesta de diseño para TRRS Motorcycles · No es la web oficial</div>
-<header class="hdr" id="hdr">
+<header class="hdr over" id="hdr">
   <div class="wrap hdr-in">
     <a class="logo" href="../index.html" aria-label="TRRS Motorcycles, inicio"><img class="l-d" src="../../img/logo-dark.png" alt="TRRS Motorcycles" width="153" height="40"><img class="l-w" src="../../img/logo-white.png" alt="" width="153" height="40"></a>
     <nav class="nav" aria-label="Principal">
@@ -86,19 +86,17 @@
   <nav class="m-langs" aria-label="Idioma"><a href="../../motos/xtrack.html" hreflang="ca" lang="ca">Català</a><a href="../../es/motos/xtrack.html" hreflang="es" lang="es" aria-current="true">Español</a><a href="../../en/motos/xtrack.html" hreflang="en" lang="en">English</a></nav>
 </div>
 <main>
-  <section class="m-hero" id="resum">
-    <div class="wrap">
-      <p class="crumbs"><a href="../index.html#gamma">Motos</a> / Excursión</p>
-      <div class="m-top">
+  <section class="m-cine">
+    <video class="fill" muted loop playsinline autoplay preload="auto" poster="../../media6/xtrack.jpg" aria-label="La XTRACK ONE R en marcha"><source src="../../media6/xtrack-m.mp4" type="video/mp4" media="(max-width: 760px)"><source src="../../media6/xtrack.mp4" type="video/mp4"></video>
+    <div class="m-cine-c">
+      <div class="wrap">
         <div>
-          <h1 class="t-1">XTRACK ONE R</h1>
+          <p class="crumbs"><a href="../index.html#gamma">Motos</a> / Excursión</p>
+          <h1 style="--n:12">XTRACK ONE R</h1>
           <p class="m-meta">2026 · 125 · 250 · 300 cc · Asiento de excursión de serie</p>
-          <p class="lede">Más depósito y un asiento para rutas largas, sobre la base de la ONE R.</p>
-          <div class="btns"><a class="btn btn-red" href="../prova.html?m=xtrack">Pide una prueba</a><a class="btn btn-line" href="#fitxa">Ficha técnica</a></div>
         </div>
-        <div class="m-img"><img src="../../img/w/5e3bde_2026xtrackoner.jpg" srcset="../../img/s/5e3bde_2026xtrackoner.jpg 900w, ../../img/w/5e3bde_2026xtrackoner.jpg 1400w, ../../img/hq/5e3bde_2026xtrackoner.jpg 1695w" sizes="(max-width: 760px) 100vw, 58vw" width="1695" height="1077" alt="TRRS XTRACK ONE R 2026" fetchpriority="high" decoding="async"></div>
+        <div class="btns"><a class="btn btn-light" href="../prova.html?m=xtrack">Pide una prueba</a><a class="btn btn-line on-dark" href="#fitxa">Ficha técnica</a></div>
       </div>
-      <div class="figs"><div><b>3,5<small>l</small></b><span>Depósito</span></div><div><b>66<small>kg</small></b><span>Peso en seco</span></div><div><b>Ø39<small>mm</small></b><span>Horquilla Tech</span></div><div><b>640<small>mm</small></b><span>Altura del asiento</span></div></div>
     </div>
   </section>
 
@@ -106,10 +104,17 @@
     <div class="wrap">
       <b>XTRACK ONE R</b>
       <nav aria-label="Secciones del modelo"><a href="#resum" class="on">Resumen</a><a href="#detalls">Detalles</a><a href="#galeria">Galería</a><a href="#fitxa">Ficha técnica</a><a href="#comparativa">Comparativa</a></nav>
+      <a class="btn btn-red btn-s" href="../prova.html?m=xtrack" tabindex="-1">Pide una prueba</a>
     </div>
   </div>
 
-  <div class="m-media"><video class="fill" muted loop playsinline preload="none" data-lazy poster="../../media6/xtrack.jpg" aria-label="La XTRACK ONE R en marcha"><source src="../../media6/xtrack-m.mp4" type="video/mp4" media="(max-width: 760px)"><source src="../../media6/xtrack.mp4" type="video/mp4"></video></div>
+  <section class="sec paper m-studio" id="resum">
+    <div class="wrap">
+      <p class="t-3 m-lema">Más depósito y un asiento para rutas largas, sobre la base de la ONE R.</p>
+      <div class="m-img"><img src="../../img/w/5e3bde_2026xtrackoner.jpg" srcset="../../img/s/5e3bde_2026xtrackoner.jpg 900w, ../../img/w/5e3bde_2026xtrackoner.jpg 1400w, ../../img/hq/5e3bde_2026xtrackoner.jpg 1695w" sizes="(max-width: 760px) 100vw, 980px" width="1695" height="1077" alt="TRRS XTRACK ONE R 2026" loading="lazy" decoding="async"></div>
+      <div class="figs"><div><b>3,5<small>l</small></b><span>Depósito</span></div><div><b>66<small>kg</small></b><span>Peso en seco</span></div><div><b>Ø39<small>mm</small></b><span>Horquilla Tech</span></div><div><b>640<small>mm</small></b><span>Altura del asiento</span></div></div>
+    </div>
+  </section>
 
   <section class="sec">
     <div class="wrap m-intro">

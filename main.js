@@ -6,12 +6,40 @@
 
   // Capçalera: transparent sobre la imatge inicial, blanca en baixar.
   const hdr = $('#hdr');
-  const firstBlock = $('.hero, .p-hero, .nf');
+  const firstBlock = $('.hero, .p-hero, .nf, .m-cine:not(.m-light)');
   const setHdr = () => {
     if (!hdr || !firstBlock) return;
     hdr.classList.toggle('over', scrollY < firstBlock.offsetHeight - hdr.offsetHeight);
   };
   if (firstBlock) { setHdr(); addEventListener('scroll', setHdr, { passive: true }); }
+
+  // La capçalera s'amaga en baixar i torna en pujar.
+  let lastY = scrollY;
+  const subBtn = $('.subnav .btn');
+  addEventListener('scroll', () => {
+    const y = scrollY, d = y - lastY;
+    if (Math.abs(d) < 6) return;
+    const busy = document.body.classList.contains('menu-open') || (hdr && hdr.classList.contains('open')) || $('.lang.on');
+    const up = d > 0 && y > innerHeight * 0.8 && !busy;
+    document.body.classList.toggle('hdr-up', up);
+    if (subBtn) subBtn.tabIndex = up ? 0 : -1;
+    lastY = y;
+  }, { passive: true });
+
+  // Els blocs apareixen suaument quan entren a la pantalla.
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const SEL = '.sec .head, .spot-head, .f2-top, .card, .tile, .mosaic figure, .f2-row figure, .spot-legend li, .m-studio .figs > div, .gal > button, .m-intro > *, .explore, .cta .wrap > *, .wear > a, .dtable, .plist, .band .wrap > *, .half-c > *';
+    const els = $$(SEL).filter((e) => e.getBoundingClientRect().top > innerHeight * 0.9);
+    els.forEach((e) => {
+      const sibs = [...e.parentElement.children].filter((x) => x.matches(SEL));
+      e.style.setProperty('--d', Math.min(sibs.indexOf(e), 5) * 80 + 'ms');
+      e.classList.add('rv');
+    });
+    const io = new IntersectionObserver((list) => list.forEach((en) => {
+      if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+    }), { rootMargin: '0px 0px -6% 0px' });
+    els.forEach((e) => io.observe(e));
+  }
 
   // Menú de motos (escriptori).
   const megaBtn = $('#megaBtn');
