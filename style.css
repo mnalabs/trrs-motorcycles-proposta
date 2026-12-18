@@ -1021,6 +1021,13 @@ body.hdr-up .subnav .btn { opacity: 1; visibility: visible; transition: opacity 
 .mg-help .link { margin: 0; padding: 0; white-space: nowrap; }
 @media (max-width: 1240px) { .mega-motos { grid-template-columns: minmax(0, 1fr); } .mg-help { padding-left: 0; } }
 .menu .m-bike .im { aspect-ratio: 16 / 10; }
+@media (max-width: 760px) {
+  /* Competició: fotos en carrusel horitzontal en lloc de quatre fotos apilades */
+  .mosaic { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad); scrollbar-width: none; grid-auto-rows: auto; }
+  .mosaic::-webkit-scrollbar { display: none; }
+  .mosaic figure { flex: 0 0 82%; height: 440px; scroll-snap-align: center; }
+  .spot .dot { width: 22px; height: 22px; font-size: 11px; }
+}
 
 /* Proposta */
 :root { --bar: 32px; }
