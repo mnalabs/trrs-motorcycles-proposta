@@ -1,4 +1,4 @@
-/* TRRS Motorcycles · v9 */
+/* TRRS Motorcycles · v10 */
 :root {
   --bg: #ffffff;
   --paper: #f1f1ee;
@@ -876,6 +876,80 @@ body.hdr-up .subnav .btn { opacity: 1; visibility: visible; transition: opacity 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+/* v10 · material propi i moviment */
+/* Títols que pugen dins la seva línia */
+.ln { display: block; overflow: hidden; padding-bottom: .1em; margin-bottom: -.1em; }
+.ln > span { display: inline-block; }
+.js .hero-s .ln > span, .js .m-cine .ln > span { transform: translateY(110%); }
+.js .hero-s .hero-c p, .js .hero-s .hero-c .btns, .js .m-cine-c .wrap > div > :not(h1), .js .m-cine-c .wrap > :not(div:first-child) { opacity: 0; transform: translateY(18px); }
+.ready .hero-s.on .ln > span, .ready .m-cine .ln > span { transform: none; transition: transform 1.2s cubic-bezier(.16, 1, .3, 1) .12s; }
+.ready .hero-s.on .hero-c p, .ready .m-cine-c .wrap > div > :not(h1) { opacity: 1; transform: none; transition: opacity .9s ease .5s, transform 1.1s cubic-bezier(.16, 1, .3, 1) .5s; }
+.ready .hero-s.on .hero-c .btns, .ready .m-cine-c .wrap > :not(div:first-child) { opacity: 1; transform: none; transition: opacity .9s ease .68s, transform 1.1s cubic-bezier(.16, 1, .3, 1) .68s; }
+
+/* Fotos que es descobreixen de baix a dalt */
+.rvi { overflow: hidden; clip-path: inset(100% 0 0 0 round var(--r)); }
+.rvi img, .rvi video { transform: scale(1.16); }
+.rvi.in { clip-path: inset(0 0 0 0 round var(--r)); transition: clip-path 1.25s cubic-bezier(.76, 0, .24, 1) var(--d, 0ms); }
+.rvi.in img, .rvi.in video { transform: none; transition: transform 1.7s cubic-bezier(.16, 1, .3, 1) var(--d, 0ms); }
+[data-par] { will-change: transform; }
+
+/* Muntanya: tres fotos verticals, desplaçades */
+.ridge { background: var(--ink); color: #fff; padding: var(--sec) 0 calc(var(--sec) + 24px); overflow: hidden; }
+.ridge-head { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 32px 72px; align-items: end; margin-bottom: clamp(48px, 6vw, 96px); }
+.ridge-head h2 { max-width: 11ch; }
+.ridge-head .lede { color: rgba(255, 255, 255, .76); max-width: 40ch; margin-bottom: 22px; }
+.ridge .link { color: #fff; }
+.ridge-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 24px); align-items: start; }
+.ridge-row figure { position: relative; aspect-ratio: 3 / 4; border-radius: var(--r); overflow: hidden; background: #222; }
+.ridge-row figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ridge-row figure:nth-child(2) { margin-top: clamp(48px, 9vw, 140px); }
+.ridge-row figure:nth-child(3) { margin-top: clamp(20px, 4vw, 64px); }
+
+/* Esdeveniment */
+.event-sec { padding-bottom: 0; }
+.event { display: grid; grid-template-columns: auto minmax(0, 1.25fr) minmax(0, .8fr); gap: clamp(28px, 4vw, 64px); align-items: center; padding: clamp(28px, 4vw, 56px); background: var(--paper); border-radius: calc(var(--r) + 6px); }
+.ev-date { align-self: stretch; display: flex; flex-direction: column; justify-content: center; padding-right: clamp(24px, 3.4vw, 56px); border-right: 1px solid var(--line); }
+.ev-date b { font-size: clamp(88px, 10vw, 156px); line-height: .82; font-weight: 600; font-stretch: var(--wide); letter-spacing: -.05em; }
+.ev-date span { font-size: 15px; color: var(--muted); }
+.ev-date span:first-of-type { margin-top: 18px; color: var(--ink); font-weight: 600; font-size: 17px; }
+.ev-sub { font-size: clamp(17px, 1.4vw, 20px); color: var(--muted); margin: 8px 0 20px; }
+.ev-body > p:not(.ev-sub) { max-width: 52ch; }
+.ev-meta { display: grid; gap: 0; margin: 28px 0 32px; font-size: 15px; }
+.ev-meta div { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); }
+.ev-meta div:last-child { border-bottom: 1px solid var(--line); }
+.ev-meta dt { color: var(--muted); }
+.ev-im { position: relative; align-self: stretch; min-height: 360px; border-radius: var(--r); overflow: hidden; background: #ddd; }
+.ev-im img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* Detalls d'interacció */
+.card .im, .tile .im { transition: background-color .4s var(--ease); }
+.card:hover .im { background-color: #e8e8e3; }
+.tile:hover .im img { transform: scale(1.05); }
+.row-links a:hover { padding-left: 8px; }
+.figs b, .facts b { font-variant-numeric: tabular-nums; }
+
+@media (max-width: 1100px) {
+  .event { grid-template-columns: auto minmax(0, 1fr); }
+  .ev-im { grid-column: 1 / -1; min-height: 0; aspect-ratio: 16 / 9; }
+}
+@media (max-width: 760px) {
+  .ridge-head { grid-template-columns: 1fr; }
+  .ridge-row { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad); scrollbar-width: none; }
+  .ridge-row::-webkit-scrollbar { display: none; }
+  .ridge-row figure { flex: 0 0 78%; scroll-snap-align: center; margin-top: 0 !important; transform: none !important; }
+  .event { grid-template-columns: 1fr; padding: 24px; gap: 24px; }
+  .ev-date { flex-direction: row; justify-content: flex-start; align-items: baseline; gap: 12px; padding: 0 0 20px; border-right: 0; border-bottom: 1px solid var(--line); }
+  .ev-date b { font-size: 72px; }
+  .ev-date span:first-of-type { margin-top: 0; }
+  .ev-meta div { grid-template-columns: 1fr; gap: 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .hero-s .ln > span, .js .m-cine .ln > span, .js .hero-s .hero-c p, .js .hero-s .hero-c .btns, .js .m-cine-c .wrap > div > :not(h1), .js .m-cine-c .wrap > :not(div:first-child) { opacity: 1 !important; transform: none !important; }
+  [data-par] { transform: none !important; }
+}
+.js .m-light-im img { opacity: 0; transform: scale(1.26); }
+.ready .m-light-im img { opacity: 1; transform: scale(1.18); transition: opacity 1s ease .1s, transform 1.6s cubic-bezier(.16, 1, .3, 1) .1s; }
 
 /* Proposta */
 :root { --bar: 32px; }

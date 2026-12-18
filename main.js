@@ -1,8 +1,11 @@
-// TRRS Motorcycles · v7. Tot el contingut ja és a l'HTML; aquest fitxer només hi afegeix interacció.
+// TRRS Motorcycles · v10. Tot el contingut ja és a l'HTML; aquest fitxer només hi afegeix interacció.
 (() => {
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
   const L = { ca: ['Reprodueix el vídeo', 'Atura el vídeo', 'peça', 'peces', 'Documental de TRRS'], es: ['Reproduce el vídeo', 'Pausa el vídeo', 'pieza', 'piezas', 'Documental de TRRS'], en: ['Play the video', 'Pause the video', 'part', 'parts', 'TRRS documentary'] }[document.documentElement.lang] || [];
+
+  // Entrada dels títols del principi.
+  setTimeout(() => document.documentElement.classList.add('ready'), 60);
 
   // Capçalera: transparent sobre la imatge inicial, blanca en baixar.
   const hdr = $('#hdr');
@@ -28,17 +31,74 @@
 
   // Els blocs apareixen suaument quan entren a la pantalla.
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const SEL = '.sec .head, .spot-head, .f2-top, .card, .tile, .mosaic figure, .f2-row figure, .spot-legend li, .m-studio .figs > div, .gal > button, .m-intro > *, .explore, .cta .wrap > *, .wear > a, .dtable, .plist, .band .wrap > *, .half-c > *';
+    const SEL = '.sec .head, .spot-head, .f2-top, .ridge-head > *, .card, .tile, .spot-legend li, .m-studio .figs > div, .m-intro > *, .explore, .cta .wrap > *, .wear > a, .dtable, .plist, .band .wrap > *, .half-c > *, .ev-date, .ev-body > *';
+    const IMG = '.mosaic figure, .ridge-row figure, .f2-row figure, .ev-im, .gal > button';
     const els = $$(SEL).filter((e) => e.getBoundingClientRect().top > innerHeight * 0.9);
     els.forEach((e) => {
       const sibs = [...e.parentElement.children].filter((x) => x.matches(SEL));
       e.style.setProperty('--d', Math.min(sibs.indexOf(e), 5) * 80 + 'ms');
       e.classList.add('rv');
     });
+    // Les fotos es descobreixen de baix a dalt; en acabar es treu la classe perquè torni l'efecte en passar-hi el ratolí.
+    const imgs = $$(IMG).filter((e) => e.getBoundingClientRect().top > innerHeight * 0.85);
+    imgs.forEach((e) => {
+      const sibs = [...e.parentElement.children].filter((x) => x.matches(IMG));
+      e.style.setProperty('--d', Math.min(sibs.indexOf(e), 4) * 110 + 'ms');
+      e.classList.add('rvi');
+    });
     const io = new IntersectionObserver((list) => list.forEach((en) => {
-      if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
-    }), { rootMargin: '0px 0px -6% 0px' });
-    els.forEach((e) => io.observe(e));
+      if (!en.isIntersecting) return;
+      const el = en.target;
+      el.classList.add('in');
+      io.unobserve(el);
+      if (el.classList.contains('rvi')) {
+        const wait = 1900 + (parseInt(el.style.getPropertyValue('--d'), 10) || 0);
+        setTimeout(() => { el.classList.toggle('rvi', false); el.classList.toggle('in', false); }, wait);
+      }
+    }), { rootMargin: '0px 0px -8% 0px' });
+    els.concat(imgs).forEach((e) => io.observe(e));
+
+    // Xifres que compten fins al valor real (no els anys).
+    const nums = $$('.m-studio .figs b, .facts b').map((b) => {
+      const n = b.firstChild;
+      if (!n || n.nodeType !== 3) return null;
+      const m = n.textContent.match(/^(\D*)(\d+)(?:([.,])(\d+))?(.*)$/);
+      if (!m || (m[4] && m[4].length === 3) || +m[2] >= 1900) return null;
+      return { n, pre: m[1], sep: m[3] || '', dec: m[4] ? m[4].length : 0, post: m[5], val: parseFloat(m[2] + '.' + (m[4] || 0)) };
+    }).filter(Boolean);
+    const cio = new IntersectionObserver((list) => list.forEach((en) => {
+      if (!en.isIntersecting) return;
+      cio.unobserve(en.target);
+      const x = nums.find((k) => k.n.parentNode === en.target);
+      const t0 = Date.now(), dur = 1300;
+      const fmt = (v) => x.pre + (x.dec ? v.toFixed(x.dec).replace('.', x.sep) : Math.round(v)) + x.post;
+      const step = () => {
+        const p = Math.min((Date.now() - t0) / dur, 1);
+        x.n.textContent = fmt(x.val * (1 - Math.pow(2, -10 * p)) / (1 - Math.pow(2, -10)));
+        if (p < 1) setTimeout(step, 16); else x.n.textContent = fmt(x.val);
+      };
+      step();
+    }), { rootMargin: '0px 0px -10% 0px' });
+    nums.forEach((x) => cio.observe(x.n.parentNode));
+
+    // Parallax suau a les fotos marcades amb data-par (només a escriptori).
+    const par = $$('[data-par]');
+    if (par.length) {
+      const wide = matchMedia('(min-width: 761px)');
+      const move = () => {
+        const h = innerHeight;
+        par.forEach((el) => {
+          if (!wide.matches) { el.style.transform = ''; return; }
+          const r = el.getBoundingClientRect();
+          if (r.bottom < -200 || r.top > h + 200) return;
+          const k = parseFloat(el.dataset.par) || 0;
+          el.style.transform = 'translate3d(0,' + ((r.top + r.height / 2 - h / 2) * -k).toFixed(1) + 'px,0)';
+        });
+      };
+      move();
+      addEventListener('scroll', move, { passive: true });
+      addEventListener('resize', move);
+    }
   }
 
   // Menú de motos (escriptori).
