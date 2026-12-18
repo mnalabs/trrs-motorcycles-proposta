@@ -101,24 +101,39 @@
     }
   }
 
-  // Menú de motos (escriptori).
-  const megaBtn = $('#megaBtn');
-  const setMega = (open) => { hdr.classList.toggle('open', open); megaBtn.setAttribute('aria-expanded', open); };
-  if (megaBtn) {
+  // Desplegables de la capçalera (escriptori): Motos, Servei i TRRS.
+  const megaBtns = $$('[data-mega]');
+  let openId = null, openedAt = 0;
+  const eager = (root) => $$('img[loading="lazy"]', root).forEach((i) => { i.loading = 'eager'; });
+  const setMega = (id, focus) => {
+    if (!hdr) return;
+    openId = id || null;
+    hdr.classList.toggle('open', !!openId);
+    megaBtns.forEach((b) => b.setAttribute('aria-expanded', b.dataset.mega === openId));
+    $$('.mega').forEach((p) => p.classList.toggle('on', p.id === openId));
+    if (openId) { eager($('#' + openId)); if (focus) { const first = $('#' + openId + ' a'); if (first) first.focus(); } }
+  };
+  if (megaBtns.length) {
     const hover = matchMedia('(hover: hover)').matches;
-    let openedAt = 0;
-    megaBtn.addEventListener('click', () => {
-      const open = hdr.classList.contains('open');
-      // Amb ratolí el menú ja s'ha obert en passar-hi per sobre: el clic no l'ha de tancar.
-      setMega(open && !(hover && Date.now() - openedAt < 1500) ? false : true);
+    let t;
+    megaBtns.forEach((b) => {
+      b.addEventListener('click', () => {
+        const same = openId === b.dataset.mega;
+        // Amb ratolí el desplegable ja s'ha obert en passar-hi per sobre: el clic no l'ha de tancar.
+        setMega(same && !(hover && Date.now() - openedAt < 1500) ? null : b.dataset.mega);
+      });
+      b.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown') { e.preventDefault(); setMega(b.dataset.mega, true); } });
+      if (hover) b.addEventListener('mouseenter', () => { clearTimeout(t); if (openId !== b.dataset.mega) { openedAt = Date.now(); t = setTimeout(() => setMega(b.dataset.mega), openId ? 0 : 60); } });
     });
     if (hover) {
-      let t;
-      megaBtn.addEventListener('mouseenter', () => { clearTimeout(t); if (!hdr.classList.contains('open')) openedAt = Date.now(); setMega(true); });
-      hdr.addEventListener('mouseleave', () => { t = setTimeout(() => setMega(false), 120); });
-      $$('.nav > a, .hdr-r > a, .lang').forEach((el) => el.addEventListener('mouseenter', () => setMega(false)));
-      $('#mega').addEventListener('mouseenter', () => clearTimeout(t));
+      hdr.addEventListener('mouseleave', () => { clearTimeout(t); t = setTimeout(() => setMega(null), 180); });
+      hdr.addEventListener('mouseenter', () => { if (openId) clearTimeout(t); });
+      $$('.hdr-r > a, .hdr-r > button, .lang, .logo').forEach((el) => el.addEventListener('mouseenter', () => { clearTimeout(t); setMega(null); }));
     }
+    // En sortir del desplegable amb el tabulador, es tanca.
+    $$('.mega').forEach((p) => p.addEventListener('focusout', (e) => { if (!hdr.contains(e.relatedTarget)) setMega(null); }));
+    // Les fotos dels menús es baixen quan la pàgina ja ha carregat.
+    addEventListener('load', () => setTimeout(() => { $$('.mega').forEach(eager); eager($('#menu')); }, 2500));
   }
 
   // Selector d'idioma.
@@ -133,19 +148,19 @@
   const burger = $('#burger');
   const setMenu = (open) => { document.body.classList.toggle('menu-open', open); document.body.classList.toggle('lock', open); burger.setAttribute('aria-expanded', open); };
   if (burger) {
-    burger.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+    burger.addEventListener('click', () => { eager($('#menu')); setMenu(!document.body.classList.contains('menu-open')); });
     $$('#menu a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
   }
 
   addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
-    if (megaBtn) setMega(false);
+    if (openId) { const btn = $('[data-mega="' + openId + '"]'); setMega(null); if (btn && hdr.contains(document.activeElement)) btn.focus(); }
     setLang(false);
     if (burger) setMenu(false);
     closeLb();
     closeDoc();
   });
-  document.addEventListener('click', (e) => { if (hdr && hdr.classList.contains('open') && !hdr.contains(e.target)) setMega(false); });
+  document.addEventListener('click', (e) => { if (openId && !hdr.contains(e.target)) setMega(null); });
 
   // Vídeos: només es baixen i es reprodueixen quan són a la pantalla.
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
